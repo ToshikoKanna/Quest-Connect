@@ -103,8 +103,10 @@ function getHybridModel (simulatorMode: SimulatorMode = 'auto'): GenerativeModel
   }
 
   _model = getGenerativeModel(_ai, {
-    model: 'gemini-2.5-flash', // cloud fallback model
     mode,
+    inCloudParams: {
+      model: 'gemini-2.5-flash', // cloud fallback model
+    },
   })
 
   return _model
