@@ -39,11 +39,11 @@ function initFirebase () {
   const debugToken   = process.env.NEXT_PUBLIC_APP_CHECK_DEBUG_TOKEN
   const recaptchaKey = process.env.NEXT_PUBLIC_RECAPTCHA_SITE_KEY
 
-  if (debugToken) {
-    // Allow debug token for local dev & judging
-    // @ts-expect-error – runtime debug property
-    self.FIREBASE_APPCHECK_DEBUG_TOKEN = debugToken
-  }
+ if (debugToken) {
+  // @ts-expect-error – runtime debug property
+  self.FIREBASE_APPCHECK_DEBUG_TOKEN =
+    debugToken === 'true' ? true : debugToken
+}
 
   try {
     if (recaptchaKey) {
