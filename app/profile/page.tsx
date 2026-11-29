@@ -7,7 +7,7 @@ import { Card, CardContent } from '@/components/ui/card'
 import { StarCounter, ReputationBar } from '@/components/ui/star-counter'
 import { SimulatorToggle } from '@/components/ai/simulator-toggle'
 import { FeatureAMatcher } from '@/components/ai/feature-a-matcher'
-import { getTierEmoji, getTierBg, getTierColor, getReputationTierFromStars, cn } from '@/lib/utils'
+import { getTierBg, getTierColor, getReputationTierFromStars, cn } from '@/lib/utils'
 
 const DEMO_USER = {
   displayName:  'Guest Explorer',
@@ -24,7 +24,6 @@ export default function ProfilePage () {
 
   const displayStars = user?.totalStars ?? DEMO_USER.totalStars
   const tier = getReputationTierFromStars(displayStars)
-  const tierEmoji = getTierEmoji(tier)
   const tierBg    = getTierBg(tier)
   const tierColor = getTierColor(tier)
 
@@ -38,7 +37,7 @@ export default function ProfilePage () {
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-8 space-y-8">
-      <h1 className="text-3xl font-black text-white">👤 My Profile</h1>
+      <h1 className="text-3xl font-black text-white">My Profile</h1>
 
       <div className="grid md:grid-cols-3 gap-6">
 
@@ -50,7 +49,6 @@ export default function ProfilePage () {
                 <div className="w-20 h-20 rounded-full bg-gradient-to-br from-brand-600 to-purple-600 flex items-center justify-center text-3xl font-black text-white mx-auto">
                   G
                 </div>
-                <span className="absolute -bottom-1 -right-1 text-xl">{tierEmoji}</span>
               </div>
               <div>
                 <h2 className="text-xl font-black text-white">{user?.displayName ?? DEMO_USER.displayName}</h2>
@@ -58,7 +56,7 @@ export default function ProfilePage () {
               </div>
 
               <div className={cn('inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border text-sm font-semibold', tierBg, tierColor)}>
-                {tierEmoji} {tier} Explorer
+                {tier} Explorer
               </div>
 
               <StarCounter count={displayStars} size="xl" label="Stars" />
@@ -87,11 +85,10 @@ export default function ProfilePage () {
           {/* Stats */}
           <div className="grid grid-cols-2 gap-3">
             {[
-              { label: 'Quests Done', value: DEMO_USER.questsCompleted, icon: '✅' },
-              { label: 'Communities', value: DEMO_USER.joinedCommunities, icon: '🏘️' },
+              { label: 'Quests Done', value: DEMO_USER.questsCompleted },
+              { label: 'Communities', value: DEMO_USER.joinedCommunities },
             ].map(s => (
               <Card key={s.label} className="p-4 text-center">
-                <div className="text-2xl">{s.icon}</div>
                 <div className="text-xl font-black text-white mt-1">{s.value}</div>
                 <div className="text-xs text-white/40">{s.label}</div>
               </Card>
@@ -106,7 +103,7 @@ export default function ProfilePage () {
             <Button
               className="w-full"
               variant="outline"
-              onClick={() => dispatch({ type: 'NOTIFY', payload: '🔐 Firebase Auth integration ready — connect your .env.local to enable sign-in.' })}
+              onClick={() => dispatch({ type: 'NOTIFY', payload: 'Firebase Auth integration ready — connect your .env.local to enable sign-in.' })}
             >
               Sign In with Google
             </Button>
@@ -142,9 +139,9 @@ export default function ProfilePage () {
               <h3 className="font-bold text-white mb-4">Recent Quest Activity</h3>
               <div className="space-y-3">
                 {[
-                  { title: 'Complete the City Park 10K Loop', stars: 50, community: 'Trail Runners', status: '✅ Completed' },
-                  { title: 'Teach a Newcomer to Play Catan',  stars: 40, community: 'Strategy Guild',status: '✅ Completed' },
-                  { title: 'Build a Weekend Mini-Project',    stars: 75, community: 'Robotics Hub',  status: '⏳ In Progress' },
+                  { title: 'Complete the City Park 10K Loop', stars: 50, community: 'Trail Runners', status: 'Completed' },
+                  { title: 'Teach a Newcomer to Play Catan',  stars: 40, community: 'Strategy Guild',status: 'Completed' },
+                  { title: 'Build a Weekend Mini-Project',    stars: 75, community: 'Robotics Hub',  status: 'In Progress' },
                 ].map(a => (
                   <div key={a.title} className="flex items-center gap-4 p-3 rounded-lg bg-white/5 border border-white/5">
                     <div className="flex-1 min-w-0">

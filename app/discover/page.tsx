@@ -38,7 +38,7 @@ export default function DiscoverPage () {
         {/* ── Sidebar Filters ── */}
         <aside className="lg:w-72 flex-shrink-0 space-y-6">
           <div>
-            <h1 className="text-2xl font-black text-white mb-1">🗺️ Discover</h1>
+            <h1 className="text-2xl font-black text-white mb-1">Discover</h1>
             <p className="text-sm text-white/50">Off-campus communities near you</p>
           </div>
 
@@ -47,7 +47,7 @@ export default function DiscoverPage () {
               onClick={() => dispatch({ type: 'SEED_DATA' })}
               className="w-full py-3 rounded-xl border-2 border-dashed border-brand-500/40 text-brand-300 text-sm font-semibold hover:bg-brand-600/10 transition-all"
             >
-              🌱 Load Demo Communities
+              Load Demo Communities
             </button>
           )}
 
@@ -112,10 +112,10 @@ export default function DiscoverPage () {
               onChange={e => setFilter('sortBy', e.target.value)}
               className="w-full bg-white/5 border border-white/10 rounded-lg px-3 py-2 text-sm text-white focus:outline-none focus:border-brand-500/50"
             >
-              <option value="distance">📍 Nearest First</option>
-              <option value="stars">⭐ Most Stars</option>
-              <option value="members">👥 Most Members</option>
-              <option value="reputation">🏅 Best Reputation</option>
+              <option value="distance">Nearest First</option>
+              <option value="stars">Most Stars</option>
+              <option value="members">Most Members</option>
+              <option value="reputation">Best Reputation</option>
             </select>
           </div>
 
@@ -125,7 +125,7 @@ export default function DiscoverPage () {
             className="w-full"
             onClick={() => setShowAIPanel(p => !p)}
           >
-            🤖 {showAIPanel ? 'Hide' : 'Show'} AI Features
+            {showAIPanel ? 'Hide' : 'Show'} AI Features
           </Button>
 
           {showAIPanel && (
@@ -141,7 +141,7 @@ export default function DiscoverPage () {
                         : 'text-white/50 hover:text-white/70'
                     }`}
                   >
-                    {tab === 'nlp' ? '💬 NLP Search' : '🔒 Private Match'}
+                    {tab === 'nlp' ? 'NLP Search' : 'Private Match'}
                   </button>
                 ))}
               </div>
@@ -162,7 +162,6 @@ export default function DiscoverPage () {
 
           {communities.length === 0 ? (
             <div className="flex flex-col items-center justify-center py-20 text-center space-y-4">
-              <span className="text-6xl">🗺️</span>
               <h3 className="text-xl font-bold text-white">No communities found</h3>
               <p className="text-white/50 text-sm max-w-sm">
                 {state.seeded
@@ -171,7 +170,7 @@ export default function DiscoverPage () {
               </p>
               {!state.seeded && (
                 <Button onClick={() => dispatch({ type: 'SEED_DATA' })}>
-                  🌱 Load Demo Data
+                  Load Demo Data
                 </Button>
               )}
             </div>

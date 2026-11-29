@@ -8,16 +8,15 @@ export function SimulatorToggle () {
   const { state, dispatch } = useAppStore()
   const mode = state.simulatorMode
 
-  const options: { value: SimulatorMode; label: string; icon: string; desc: string }[] = [
-    { value: 'auto',          icon: '🔀', label: 'Auto (Hybrid)', desc: 'Prefer on-device, cloud fallback' },
-    { value: 'force-ondevice',icon: '⚡', label: 'Force On-Device', desc: 'Force Gemini Nano (Chrome only)' },
-    { value: 'force-cloud',   icon: '☁️', label: 'Force Cloud',    desc: 'Force Gemini 2.5 Flash cloud' },
+  const options: { value: SimulatorMode; label: string; desc: string }[] = [
+    { value: 'auto',          label: 'Auto (Hybrid)', desc: 'Prefer on-device, cloud fallback' },
+    { value: 'force-ondevice',label: 'Force On-Device', desc: 'Force Gemini Nano (Chrome only)' },
+    { value: 'force-cloud',   label: 'Force Cloud',    desc: 'Force Gemini 2.5 Flash cloud' },
   ]
 
   return (
     <div className="rounded-xl border border-white/10 bg-white/5 p-4">
       <div className="flex items-center gap-2 mb-3">
-        <span className="text-lg">🧪</span>
         <div>
           <p className="text-sm font-semibold text-white">Judge / Demo Simulator</p>
           <p className="text-xs text-white/50">Switch AI inference mode to test hybrid routing</p>
@@ -34,7 +33,6 @@ export function SimulatorToggle () {
                 : 'border-white/10 bg-transparent text-white/60 hover:bg-white/5 hover:text-white/80'
             }`}
           >
-            <span className="text-xl">{opt.icon}</span>
             <div>
               <p className="text-sm font-medium">{opt.label}</p>
               <p className="text-xs opacity-60">{opt.desc}</p>

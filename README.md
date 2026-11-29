@@ -105,7 +105,7 @@ Open [http://localhost:3000](http://localhost:3000)
 
 ### 4. Load Demo Data
 
-Click **"🌱 Load Demo Data"** in the navbar or on the homepage to instantly populate 6 vibrant communities and 7 quests for judges to explore.
+Click **"Load Demo Data"** in the navbar or on the homepage to instantly populate 6 vibrant communities and 7 quests for judges to explore.
 
 To seed Firestore: `POST http://localhost:3000/api/seed`
 

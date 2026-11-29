@@ -47,7 +47,6 @@ export function FeatureCNLPSearch () {
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-2 mb-1">
-        <span className="text-xl">💬</span>
         <div>
           <h3 className="font-bold text-white text-sm">Conversational Community Search</h3>
           <p className="text-xs text-white/50">Ask in natural language — hybrid AI finds the best communities for you.</p>

@@ -63,15 +63,15 @@ export function QuestCard ({ quest: q, onAccept, onSubmit, onAIReview, isOwner, 
                 ? 'text-green-400 bg-green-500/20 border-green-500/40'
                 : 'text-white/40 bg-white/5 border-white/10'
             )}>
-              {isOpen ? '🟢 Open' : '🔒 Closed'}
+              {isOpen ? 'Open' : 'Closed'}
             </span>
-            <span className="text-[10px] text-white/40">⏱ {timeLeft}</span>
+            <span className="text-[10px] text-white/40">{timeLeft}</span>
           </div>
 
           {!compact && (
             <div className="flex items-center gap-3 mt-3 text-xs text-white/40">
-              <span>✅ {q.completedCount} done</span>
-              <span>⚔️ {q.acceptedCount} accepted</span>
+              <span>{q.completedCount} done</span>
+              <span>{q.acceptedCount} accepted</span>
             </div>
           )}
         </div>
@@ -81,17 +81,17 @@ export function QuestCard ({ quest: q, onAccept, onSubmit, onAIReview, isOwner, 
         <div className="px-4 pb-4 flex gap-2 flex-wrap">
           {isOpen && onAccept && (
             <Button size="sm" onClick={() => onAccept(q.id)} className="flex-1">
-              ⚔️ Accept Quest
+              Accept Quest
             </Button>
           )}
           {onSubmit && (
             <Button size="sm" variant="secondary" onClick={() => onSubmit(q.id)}>
-              📝 Submit
+              Submit
             </Button>
           )}
           {isOwner && onAIReview && (
             <Button size="sm" variant="ai" onClick={() => onAIReview(q)}>
-              🤖 AI Review
+              AI Review
             </Button>
           )}
         </div>

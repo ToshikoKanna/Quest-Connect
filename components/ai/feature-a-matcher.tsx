@@ -37,7 +37,6 @@ export function FeatureAMatcher () {
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-2 mb-1">
-        <span className="text-xl">🔒</span>
         <div>
           <h3 className="font-bold text-white text-sm">Private On-Device Community Matcher</h3>
           <p className="text-xs text-white/50">Your interests stay on your device — Gemini Nano matches you locally.</p>
@@ -66,7 +65,7 @@ export function FeatureAMatcher () {
       </div>
 
       <Button onClick={handleMatch} loading={loading} variant="ai" className="w-full">
-        🔍 Find My Communities (Private Match)
+        Find My Communities (Private Match)
       </Button>
 
       {error && <p className="text-xs text-red-400">{error}</p>}

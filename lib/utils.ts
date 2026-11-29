@@ -36,16 +36,6 @@ export function getTierBg (tier: ReputationTier): string {
   }
 }
 
-export function getTierEmoji (tier: ReputationTier): string {
-  switch (tier) {
-    case 'Legendary': return '👑'
-    case 'Diamond':   return '💎'
-    case 'Gold':      return '🥇'
-    case 'Silver':    return '🥈'
-    case 'Bronze':    return '🥉'
-  }
-}
-
 export function getDifficultyColor (difficulty: string): string {
   switch (difficulty) {
     case 'Beginner':     return 'text-green-400 bg-green-500/20 border-green-500/40'
@@ -77,16 +67,3 @@ export function timeAgo (isoDate: string): string {
   return `${days}d ago`
 }
 
-export function categoryEmoji (category: string): string {
-  const map: Record<string, string> = {
-    'Tech & Indie Hackers': '💻',
-    'Outdoor & Sports':     '🏔️',
-    'Creative Arts':        '🎨',
-    'Social Impact':        '🌍',
-    'Board Games':          '🎲',
-    'Music & Performance':  '🎵',
-    'Science & Research':   '🔬',
-    'Entrepreneurship':     '🚀',
-  }
-  return map[category] ?? '🌟'
-}

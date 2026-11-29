@@ -43,7 +43,6 @@ export function FeatureDSubmissionVerifier ({ questTitle: initTitle, submission:
   return (
     <div className="space-y-4">
       <div className="flex items-center gap-2 mb-1">
-        <span className="text-xl">📋</span>
         <div>
           <h3 className="font-bold text-white text-sm">On-Device Submission Reviewer</h3>
           <p className="text-xs text-white/50">Summarize and verify quest submissions locally — no data leaves your device.</p>
@@ -73,7 +72,7 @@ export function FeatureDSubmissionVerifier ({ questTitle: initTitle, submission:
       </div>
 
       <Button onClick={handleVerify} loading={loading} variant="ai" className="w-full">
-        🤖 Review Submission with AI
+        Review Submission with AI
       </Button>
 
       {error && <p className="text-xs text-red-400">{error}</p>}

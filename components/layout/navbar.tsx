@@ -15,8 +15,7 @@ export function Navbar () {
         <div className="flex items-center justify-between h-14">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2 group">
-            <span className="text-2xl group-hover:animate-bounce-slow">🗺️</span>
-            <span className="font-black text-lg bg-gradient-to-r from-brand-400 to-purple-400 bg-clip-text text-transparent">
+            <span className="font-black text-lg text-white">
               Quest Connect
             </span>
           </Link>
@@ -43,7 +42,7 @@ export function Navbar () {
                 onClick={() => dispatch({ type: 'SEED_DATA' })}
                 className="text-xs px-3 py-1.5 rounded-lg bg-brand-600/80 hover:bg-brand-600 text-white font-semibold transition-all border border-brand-500/50 shadow-lg shadow-brand-900/40"
               >
-                🌱 Load Demo Data
+                Load Demo Data
               </button>
             )}
             {state.seeded && (

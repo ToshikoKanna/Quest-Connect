@@ -43,7 +43,7 @@ function initFirebase () {
   // @ts-expect-error – runtime debug property
   self.FIREBASE_APPCHECK_DEBUG_TOKEN =
     debugToken === 'true' ? true : debugToken
-}
+}     
 
   try {
     if (recaptchaKey) {

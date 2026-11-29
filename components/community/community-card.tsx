@@ -6,7 +6,7 @@ import type { Community } from '@/types'
 import { Card } from '@/components/ui/card'
 import { Badge } from '@/components/ui/badge'
 import { StarCounter, ReputationBar } from '@/components/ui/star-counter'
-import { getTierEmoji, getTierBg, getTierColor, categoryEmoji, formatDistance, cn } from '@/lib/utils'
+import { getTierBg, getTierColor, formatDistance, cn } from '@/lib/utils'
 
 interface CommunityCardProps {
   community: Community
@@ -14,7 +14,6 @@ interface CommunityCardProps {
 }
 
 export function CommunityCard ({ community: c, featured }: CommunityCardProps) {
-  const tierEmoji = getTierEmoji(c.reputationTier)
   const tierBg    = getTierBg(c.reputationTier)
   const tierColor = getTierColor(c.reputationTier)
 
@@ -26,12 +25,12 @@ export function CommunityCard ({ community: c, featured }: CommunityCardProps) {
           <span className="text-5xl filter drop-shadow-lg">{c.avatarEmoji}</span>
           {featured && (
             <span className="absolute top-2 right-2 text-xs font-bold bg-yellow-500/90 text-yellow-900 px-2 py-0.5 rounded-full">
-              ⭐ Featured
+              Featured
             </span>
           )}
           {/* Distance pill */}
           <span className="absolute bottom-2 left-3 text-xs bg-black/40 backdrop-blur-sm text-white/80 px-2 py-0.5 rounded-full">
-            📍 {formatDistance(c.location.distanceKm)}
+            {formatDistance(c.location.distanceKm)}
           </span>
         </div>
 
@@ -43,7 +42,7 @@ export function CommunityCard ({ community: c, featured }: CommunityCardProps) {
                 {c.name}
               </h3>
               <span className={cn('text-xs font-semibold px-2 py-0.5 rounded-full border flex-shrink-0', tierBg, tierColor)}>
-                {tierEmoji} {c.reputationTier}
+                {c.reputationTier}
               </span>
             </div>
             <p className="text-xs text-white/50 line-clamp-1">{c.tagline}</p>
@@ -52,7 +51,7 @@ export function CommunityCard ({ community: c, featured }: CommunityCardProps) {
           {/* Category + location */}
           <div className="flex items-center gap-2 flex-wrap">
             <Badge variant="outline" className="text-[11px]">
-              {categoryEmoji(c.category)} {c.category}
+              {c.category}
             </Badge>
             <span className="text-xs text-white/40">{c.location.city}</span>
           </div>
@@ -61,11 +60,11 @@ export function CommunityCard ({ community: c, featured }: CommunityCardProps) {
           <div className="flex items-center gap-4 text-sm">
             <StarCounter count={c.totalStars} size="sm" />
             <span className="text-white/50 text-xs">
-              👥 {c.memberCount} members
+              {c.memberCount} members
             </span>
             {c.activeQuestCount > 0 && (
               <span className="text-xs text-brand-300">
-                🗡️ {c.activeQuestCount} quests
+                {c.activeQuestCount} quests
               </span>
             )}
           </div>
